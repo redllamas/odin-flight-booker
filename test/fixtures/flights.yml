@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  departure_airport: MyText
+  arrival_airport: MyText
+  datetime: 2025-08-02 07:26:28
+  duration: 9.99
+  no_pax: 1
+  Airport: one
+
+two:
+  departure_airport: MyText
+  arrival_airport: MyText
+  datetime: 2025-08-02 07:26:28
+  duration: 9.99
+  no_pax: 1
+  Airport: two

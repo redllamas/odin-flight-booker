@@ -1,0 +1,44 @@
+<% content_for :title, "Flights" %>
+
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl">Flights</h1>
+    <%= link_to "New flight", new_flight_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  </div>
+  <div class="my-5">
+    <h2 class="text-2xl font-semibold mb-3">Search Flights</h2>
+    <%= render "form", flight: @flight %>
+  </div>
+  <div id="flights" class="min-w-full divide-y divide-gray-200 space-y-5">
+    <% if @flights.present? %>
+      <%= form_with url: new_booking_path, method: :get, local: true do %>
+        <table class="min-w-full divide-y divide-gray-200 rounded-lg shadow overflow-hidden">
+          <thead class="bg-blue-600 text-white">
+            <tr>
+              <th></th>
+              <th class="px-4 py-2 text-left font-semibold">Departure Airport</th>
+              <th class="px-4 py-2 text-left font-semibold">Arrival Airport</th>
+              <th class="px-4 py-2 text-left font-semibold">Datetime</th>
+              <th class="px-4 py-2 text-left font-semibold">Duration</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-100">
+            <% @flights.each do |flight| %>
+              <%= render partial: "flight", locals: { flight: flight } %>
+            <% end %>
+          </tbody>
+        </table>
+        <%= hidden_field_tag :num_tickets, params[:num_tickets] %>
+        <div class="mt-5">
+          <%= submit_tag "Choose Flight", class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">No flights found.</p>
+    <% end %>
+  </div>
+</div>

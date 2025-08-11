@@ -1,0 +1,30 @@
+<%= form_with url: flights_path, method: :get, local: true do |f| %>
+  <div class="my-5">
+    <%= f.label :departure_airport, "Departure airport" %>
+    <%= f.select :departure_code,
+                 Airport.order(:code).pluck(:code),
+                 { include_blank: "Select Departure Airport" },
+                 {} %>
+  </div>
+
+  <div class="my-5">
+    <%= f.label :arrival_airport, "Arrival airport" %>
+    <%= f.select :arrival_code,
+                 Airport.order(:code).pluck(:code),
+                 { include_blank: "Select Arrival Airport" },
+                 {} %>
+  </div>
+
+  <div class="my-5">
+    <%= f.label :datetime, "Flight date" %>
+  <!-- flight date as YYYYMMDD -->
+  <%= f.date_select :date, { start_year: Date.today.year, end_year: Date.today.year + 1 }, { include_blank: "Select Date" } %>
+  <div class="my-5">
+    <%= f.label :no_pax, "Number of passengers" %>
+    <%= f.number_field :num_tickets %>
+  </div>
+
+  <div class="inline">
+    <%= f.submit "Search", class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

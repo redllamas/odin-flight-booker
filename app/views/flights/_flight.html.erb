@@ -1,0 +1,11 @@
+<tbody class="bg-white divide-y divide-gray-100">
+      <tr id="<%= dom_id flight %>">
+        <td class="px-4 py-2 align-middle">
+          <%= radio_button_tag "flight_id", flight.id, false, id: dom_id(flight, :select), class: "align-middle" %>
+        </td>
+        <td class="px-4 py-2"><%= flight.departure_airport.code %></td>
+        <td class="px-4 py-2"><%= flight.arrival_airport.code %></td>
+        <td class="px-4 py-2"><%= flight.datetime.strftime("%Y/%m/%d") %></td>
+        <td class="px-4 py-2"><%= "#{flight.duration.to_i} h" %></td>
+      </tr>
+    </tbody>

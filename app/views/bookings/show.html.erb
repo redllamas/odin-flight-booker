@@ -1,0 +1,25 @@
+<% content_for :title, "Booking Details" %>
+
+<div class="w-full max-w-4xl mx-auto my-10">
+  <h1 class="text-3xl font-bold mb-5">Booking Details</h1>
+
+  <div class="bg-white shadow rounded-lg p-5">
+    <h2 class="text-xl font-semibold mb-3">Flight Information</h2>
+    <p><strong>Flight ID:</strong> <%= @booking.flight.id %></p>
+    <p><strong>Departure Airport:</strong> <%= @booking.flight.departure_airport.code %></p>
+    <p><strong>Arrival Airport:</strong> <%= @booking.flight.arrival_airport.code %></p>
+    <p><strong>Flight Date:</strong> <%= @booking.flight.datetime.strftime("%Y/%m/%d %H:%M") %></p>
+    <p><strong>Duration:</strong> <%= "#{@booking.flight.duration.to_i} h" %></p>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-5 mt-5">
+    <h2 class="text-xl font-semibold mb-3">Passenger Information</h2>
+    <% @booking.passengers.each_with_index do |passenger, index| %>
+      <p><strong>Passenger <%= index + 1 %>:</strong> <%= passenger.name %> (<%= passenger.email %>)</p>
+    <% end %>
+  </div>
+
+  <div class="mt-5">
+    <%= link_to "Back to Flights", flights_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+  </div>
+</div>

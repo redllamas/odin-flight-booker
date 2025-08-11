@@ -1,0 +1,41 @@
+<% content_for :title, "New Booking" %>
+
+<div class="w-full max-w-4xl mx-auto my-10">
+  <h1 class="text-3xl font-bold mb-5">New Booking</h1>
+
+  <div class="bg-white shadow rounded-lg p-5">
+    <h2 class="text-xl font-semibold mb-3">Flight Information</h2>
+    <p><strong>Flight ID:</strong> <%= @flight.id %></p>
+    <p><strong>Departure Airport:</strong> <%= @flight.departure_airport.code %></p>
+    <p><strong>Arrival Airport:</strong> <%= @flight.arrival_airport.code %></p>
+    <p><strong>Flight Date:</strong> <%= @flight.datetime.strftime("%Y/%m/%d %H:%M") %></p>
+    <p><strong>Duration:</strong> <%= "#{@flight.duration.to_i} h" %></p>
+  </div>
+
+  <%= form_with model: @booking, url: bookings_path, method: :post, local: true do |f| %>
+    <div class="bg-white shadow rounded-lg p-5 mt-5">
+      <h2 class="text-xl font-semibold mb-3">Passenger Information</h2>
+      <% @passengers.each_with_index do |passenger, index| %>
+        <div class="mb-4">
+          <h3 class="font-semibold">Passenger <%= index + 1 %></h3>
+          <%= f.fields_for :passengers, passenger do |pf| %>
+            <div class="mb-2">
+              <%= pf.label :name, "Name" %>
+              <%= pf.text_field :name, class: "w-full border-gray-300 rounded-md" %>
+            </div>
+            <div class="mb-2">
+              <%= pf.label :email, "Email" %>
+              <%= pf.email_field :email, class: "w-full border-gray-300 rounded-md" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <%= f.hidden_field :flight_id, value: @flight.id %>
+
+    <div class="mt-5">
+      <%= f.submit "Create Booking", class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+    </div>
+  <% end %>
+</div>
